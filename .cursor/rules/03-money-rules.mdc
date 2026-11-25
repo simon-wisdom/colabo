@@ -1,0 +1,26 @@
+---
+description: Wallet, paid polls and money safety rules
+globs: lib/features/wallet/**,lib/features/polls/**,lib/data/**/*wallet*,lib/data/**/*poll*,lib/data/models/transaction.dart,lib/core/models/money.dart,lib/core/components/money/**
+alwaysApply: false
+---
+
+# Money rules
+
+The frontend DISPLAYS money state. The backend decides it.
+
+- Never calculate real balances, fees, earnings or vote totals as trusted logic.
+- Never show a payment, vote or withdrawal as successful because the user tapped a button. Show Pending until the backend confirms.
+- Never update the balance locally after an action. Refetch it from the repository.
+- Store amounts as integer kobo in Money. Format only in money_text.
+- No card details stored. No payment provider secret keys in the app.
+- Mock wallet must be clearly labelled "Test mode". Never present mock data as real money.
+
+## Wallet scope
+Screens: wallet, fund, withdraw, transaction history, transaction detail. Nothing else.
+Repository: getBalance, getTransactions, initiateFunding, getFundingStatus, getBanks, resolveAccount, withdraw.
+
+Fund: initiateFunding -> open provider checkout -> getFundingStatus(reference) -> show Pending/Successful/Failed from backend only.
+Withdraw: pick bank + account number -> resolveAccount (show returned name) -> withdraw -> Pending until backend confirms.
+
+## Paid polls
+Before the user confirms a vote show price, fee and total (fee_summary). Submit the vote only after backend confirms payment. Duplicate-vote prevention is the backend's job; the UI just reflects the response.

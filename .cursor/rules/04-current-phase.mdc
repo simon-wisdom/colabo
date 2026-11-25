@@ -1,0 +1,42 @@
+---
+description: Current build section, build order, and locking rules. Edit this file as work progresses.
+alwaysApply: true
+---
+
+# Build order and working rules
+
+This file overrides the build order in docs/ARCHITECTURE.md.
+
+## Working rules
+- Work ONLY inside the current section.
+- Do NOT modify locked sections.
+- If something outside the current section needs to change, STOP and tell me. Do not edit it yourself.
+- Do not create files for later sections.
+- A section is done only when: all its screens are built and connected; loading, error, empty and data states work; forms are validated; it runs on the emulator; `flutter analyze` is clean; it is written into docs/API_CONTRACT.md.
+- After finishing a section, stop and wait for me to review and commit.
+
+## CURRENT SECTION: A (Setup and contract)
+Goal: no screens yet.
+- A1: docs/SCREEN_INVENTORY.md listing every screen per feature.
+- A2: all models in lib/data/models (immutable, fromJson, toJson, copyWith).
+- A3: all repository interfaces in lib/data/repositories/interfaces.
+
+## Locked sections
+(none yet)
+
+## Order (do not skip ahead)
+A Setup and contract
+B Core: theme, infrastructure, ALL shared components, temporary component gallery
+C Router, shell, auth (five tabs show "coming soon", replaced later)
+D Polls (self-contained, takes a target id)
+E Events
+F Wallet (fund, withdraw, history)
+G Spaces (embeds finished polls)
+H Groups (list, create, profile, settings, members, streaks)
+I Group chat (messages, replies, reactions, attachments; create menu uses finished polls and events)
+J Meet People (discovery, person profiles, Add to Group)
+K Notifications
+L Profile and Settings
+M Home and global search
+N Testing pass
+O Later: Secret Rooms, group finance

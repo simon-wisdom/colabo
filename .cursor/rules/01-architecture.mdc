@@ -1,0 +1,35 @@
+---
+description: Colabo architecture, folder structure, MVVM, repositories
+alwaysApply: true
+---
+
+# Architecture
+
+Flutter + Dart, MVVM, Provider with ChangeNotifier ViewModels.
+
+Flow: View -> ViewModel -> Repository interface -> Mock or Remote implementation.
+
+## Layout
+- lib/app: app.dart, di.dart, router/, theme/
+- lib/core: components/, config/, constants/, utils/, models/ (media_file, money), network/ (api_client, api_exception, token_storage), result/
+- lib/data: models/, repositories/{interfaces,mock,remote}/, services/
+- lib/features/<feature>/{viewmodels,views,widgets}
+- assets/mock_data/*.json, assets/fonts, assets/images
+- docs/API_CONTRACT.md, docs/ARCHITECTURE.md
+
+## Rules
+- Dependency direction: features -> data -> core. core never imports features. data never imports features.
+- ALL models live in lib/data/models with fromJson/toJson. Features do not define their own models.
+- Views never call repositories. ViewModels never build widgets.
+- ViewModels get repositories by constructor injection, registered in app/di.dart.
+- Each repository has: interface, mock (reads assets/mock_data JSON), remote (stub until backend exists).
+- core/config/env.dart has a useMock flag. di.dart picks mock or remote from it.
+- Every ViewModel exposes AsyncState: loading, error, empty, data. Every screen renders all four.
+- Pass IDs between screens, not whole objects.
+- Lists support pagination and pull to refresh.
+- Live data (chat) uses a Stream in the repository interface.
+- Mock JSON must match the exact shape the real API should return.
+- Avoid names that clash with Flutter classes (use AppNotification, MediaFile).
+- Create files only when their feature is being built. Do not generate empty placeholders.
+- ApiClient holds base URL and token. A 401 clears the session and returns to Login.
+- Token is stored via token_storage (secure storage). Splash screen reads it to stay logged in.

@@ -1,0 +1,29 @@
+---
+description: Colabo product scope and hard boundaries
+alwaysApply: true
+---
+
+# Colabo overview
+
+Colabo is a Flutter mobile app (Android and iOS, one codebase) for communities: join Groups, follow Spaces, meet people.
+This repo is FRONTEND ONLY. There is no backend. Use mock data until real APIs exist.
+
+## Product boundaries (never break these)
+- Group-based and channel-based only.
+- NO one-on-one / personal chats. No inbox, no Message button on profiles.
+- NO status, stories, updates or personal posts.
+- Posting happens only in Groups (group chat) and Spaces (owner/admin posts).
+- Message model has groupId and senderId only. No recipientId, no conversation concept.
+- Five bottom tabs only: Home, Spaces, Groups, Wallet, Profile. Meet People is reached from Home and Search.
+- Auth: sign up, login (phone + OTP), persistent session (stay logged in), logout.
+- Wallet: balance, fund, withdraw, transaction history ONLY. No send/receive.
+
+## Working rules
+- Inspect existing code before changing anything.
+- Never rebuild the whole app. Never delete working features without permission.
+- Build one feature or screen at a time.
+- No dead buttons: every visible control must do its frontend action.
+- Do not invent backend endpoints. Mark unknown ones as "proposed" in docs/API_CONTRACT.md.
+- Do not add dependencies without a clear reason.
+- Do not put API secrets in the app.
+- Full reference: docs/ARCHITECTURE.md

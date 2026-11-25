@@ -1,0 +1,32 @@
+---
+description: Colabo colours, typography, components and UI rules
+globs: lib/**/*.dart
+alwaysApply: false
+---
+
+# Design system
+
+## Colours (use only these, via app_colors.dart)
+- Midnight #111426: main dark background
+- Electric Purple #8157FF: primary brand and actions
+- Neon Cyan #22D3EE: active states and highlights
+- Lime #B7F34A: success and positive indicators
+- Surface #20243A: cards, panels, containers
+- Cloud White #F4F5FA: main text, light mode background
+- Red only for errors, warnings, destructive actions.
+- Never hardcode a hex value or TextStyle inside a widget. Use app_colors and app_typography.
+
+## Style
+- Dark mode by default, optional light mode.
+- Inter or Manrope. Card radius 14 to 20 px. Clean spacing, no tiny text.
+- Subtle animations only. Avoid heavy gradients and crowded screens.
+- Friendly and youthful. Must not look like a banking app or a basic messenger.
+
+## Components
+- BEFORE writing a new widget, check lib/core/components. Reuse it if it exists.
+- A widget used in 2 or more features goes in core/components. Single-feature widgets stay in that feature's widgets/ folder.
+- Components take data and callbacks as parameters. They never call repositories or ViewModels.
+- Buttons expose isLoading and isDisabled.
+- Show amounts with money_text. Show fees with fee_summary.
+- Every screen needs designed loading, empty and error states (core/components/states).
+- Images: show a preview before submit; handle denied permission, cancel, unsupported file, upload error. A picked image is not uploaded.
