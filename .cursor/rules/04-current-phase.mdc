@@ -12,20 +12,22 @@ This file overrides the build order in docs/ARCHITECTURE.md.
 - Do NOT modify locked sections.
 - If something outside the current section needs to change, STOP and tell me. Do not edit it yourself.
 - Do not create files for later sections.
+- Do not change this file unless I ask.
 - A section is done only when: all its screens are built and connected; loading, error, empty and data states work; forms are validated; it runs on the emulator; `flutter analyze` is clean; it is written into docs/API_CONTRACT.md.
 - After finishing a section, stop and wait for me to review and commit.
 
-## CURRENT SECTION: A (Setup and contract)
-Goal: no screens yet.
-- A1: docs/SCREEN_INVENTORY.md listing every screen per feature.
-- A2: all models in lib/data/models (immutable, fromJson, toJson, copyWith).
-- A3: all repository interfaces in lib/data/repositories/interfaces.
+## CURRENT SECTION: B (Core)
+- B1 DONE: theme, core infrastructure (env, api_client, api_exception, token_storage, result, async_state), spacing constants, context extensions.
+- B2: buttons, inputs, avatars, states (loading, empty, error), layout (app_scaffold, section_header, bottom_nav_bar).
+- B3: cards, message_bubble, media, feedback, indicators, money (money_text, fee_summary), plus interest_chip, settings_tile, countdown_timer, poll_option_bar.
+- B4: temporary component gallery (lib/app/gallery), then flutter analyze.
+Components never import from lib/data. They take primitives and callbacks, and get all colours and text styles from the theme (use context_extensions).
 
 ## Locked sections
-(none yet)
+- A (screen inventory, models, repository interfaces)
 
 ## Order (do not skip ahead)
-A Setup and contract
+A Setup and contract (locked)
 B Core: theme, infrastructure, ALL shared components, temporary component gallery
 C Router, shell, auth (five tabs show "coming soon", replaced later)
 D Polls (self-contained, takes a target id)
