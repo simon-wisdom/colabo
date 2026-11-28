@@ -18,8 +18,8 @@ This file overrides the build order in docs/ARCHITECTURE.md.
 
 ## CURRENT SECTION: B (Core)
 - B1 DONE: theme, core infrastructure (env, api_client, api_exception, token_storage, result, async_state), spacing constants, context extensions.
-- B2: buttons, inputs, avatars, states (loading, empty, error), layout (app_scaffold, section_header, bottom_nav_bar).
-- B3: cards, message_bubble, media, feedback, indicators, money (money_text, fee_summary), plus interest_chip, settings_tile, countdown_timer, poll_option_bar.
+- B2 DONE: buttons (primary, secondary, icon_action), inputs (app_text_field, search_field, otp_input), avatars, states (loading, empty, error, async_state_view), layout (app_scaffold, section_header, bottom_nav_bar).
+- B3 DONE: cards (group_tile, space_card, person_card, event_card, poll_card, poll_option_bar), chat (message_bubble), media (app_image, image_preview, image_picker_sheet), feedback (app_dialog, app_bottom_sheet, app_snackbar), indicators (notification_badge, streak_indicator, progress_bar, countdown_timer), money (money_text, fee_summary, test_mode_badge), chips (interest_chip), layout (settings_tile), buttons (follow_button), utils (money_format, number_format, date_format).
 - B4: temporary component gallery (lib/app/gallery), then flutter analyze.
 Components never import from lib/data. They take primitives and callbacks, and get all colours and text styles from the theme (use context_extensions).
 

@@ -15,6 +15,15 @@ extension AppContext on BuildContext {
   /// Neon Cyan: highlights.
   Color get highlight => Theme.of(this).colorScheme.secondary;
 
+  /// Accent for small text and icons: Neon Cyan in dark mode, Electric Purple
+  /// in light mode (cyan is hard to read on white).
+  Color get accent {
+    final scheme = Theme.of(this).colorScheme;
+    return scheme.brightness == Brightness.dark
+        ? scheme.secondary
+        : scheme.primary;
+  }
+
   /// Softer text colour for secondary information.
   Color get muted => Theme.of(this).colorScheme.onSurfaceVariant;
 }
