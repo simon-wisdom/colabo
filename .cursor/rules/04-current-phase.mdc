@@ -16,15 +16,17 @@ This file overrides the build order in docs/ARCHITECTURE.md.
 - A section is done only when: all its screens are built and connected; loading, error, empty and data states work; forms are validated; it runs on the emulator; `flutter analyze` is clean; it is written into docs/API_CONTRACT.md.
 - After finishing a section, stop and wait for me to review and commit.
 
-## CURRENT SECTION: B (Core)
-- B1 DONE: theme, core infrastructure (env, api_client, api_exception, token_storage, result, async_state), spacing constants, context extensions.
-- B2 DONE: buttons (primary, secondary, icon_action), inputs (app_text_field, search_field, otp_input), avatars, states (loading, empty, error, async_state_view), layout (app_scaffold, section_header, bottom_nav_bar).
-- B3 DONE: cards (group_tile, space_card, person_card, event_card, poll_card, poll_option_bar), chat (message_bubble), media (app_image, image_preview, image_picker_sheet), feedback (app_dialog, app_bottom_sheet, app_snackbar), indicators (notification_badge, streak_indicator, progress_bar, countdown_timer), money (money_text, fee_summary, test_mode_badge), chips (interest_chip), layout (settings_tile), buttons (follow_button), utils (money_format, number_format, date_format).
-- B4 DONE: temporary component gallery (lib/app/gallery) and a temporary main.dart that shows it. Remove both before release. Section C replaces main.dart.
-Components never import from lib/data. They take primitives and callbacks, and get all colours and text styles from the theme (use context_extensions).
+## CURRENT SECTION: C (Router, shell, auth)
+Scope: lib/main.dart and lib/app (app, di, router with route guard, shell with five tabs, theme controller), lib/features/authentication (auth and profile setup view models; splash, welcome, sign up, login, OTP, username, profile setup, notification permission screens), mock and remote stubs for auth, user and media repositories, services (storage, image picker, notification stub).
+- The five tabs are placeholders ("coming soon"). Each is replaced by its own section. Do not build them now.
+- The Profile placeholder has a temporary Log out button. Settings (section L) replaces it.
+- Mock sign-in: any 6-digit code works except 000000. Accounts are saved on the device so stay-logged-in works.
+- The router guard (lib/app/router/auth_redirect.dart) decides every redirect. Screens only call view model methods.
+- The component gallery stays reachable from the Profile placeholder in debug builds. Remove it before release.
 
 ## Locked sections
 - A (screen inventory, models, repository interfaces)
+- B (theme, core infrastructure, shared components, component gallery)
 
 ## Order (do not skip ahead)
 A Setup and contract (locked)

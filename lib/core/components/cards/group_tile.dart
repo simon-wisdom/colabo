@@ -34,7 +34,7 @@ class GroupTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final details = <String>[
       if (memberCount != null) '${formatCount(memberCount!)} members',
-      if (subtitle != null) subtitle!,
+      ?subtitle,
     ].join(' · ');
 
     return InkWell(

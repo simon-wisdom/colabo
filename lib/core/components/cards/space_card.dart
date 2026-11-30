@@ -35,7 +35,7 @@ class SpaceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final details = <String>[
-      if (category != null) category!,
+      ?category,
       '${formatCount(followerCount)} followers',
     ].join(' · ');
 
