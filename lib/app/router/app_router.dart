@@ -4,6 +4,7 @@ import 'package:collabo/app/router/route_names.dart';
 import 'package:collabo/app/shell/app_shell.dart';
 import 'package:collabo/app/shell/coming_soon_screen.dart';
 import 'package:collabo/app/theme/theme_controller.dart';
+import 'package:collabo/data/models/enums.dart';
 import 'package:collabo/features/authentication/viewmodels/auth_viewmodel.dart';
 import 'package:collabo/features/authentication/views/login_screen.dart';
 import 'package:collabo/features/authentication/views/notification_permission_screen.dart';
@@ -13,6 +14,10 @@ import 'package:collabo/features/authentication/views/sign_up_screen.dart';
 import 'package:collabo/features/authentication/views/splash_screen.dart';
 import 'package:collabo/features/authentication/views/username_screen.dart';
 import 'package:collabo/features/authentication/views/welcome_screen.dart';
+import 'package:collabo/features/polls/views/create_poll_screen.dart';
+import 'package:collabo/features/polls/views/paid_vote_confirmation_screen.dart';
+import 'package:collabo/features/polls/views/poll_detail_screen.dart';
+import 'package:collabo/features/polls/views/polls_dev_screen.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -58,6 +63,33 @@ GoRouter createAppRouter({
           path: AppRoutes.gallery,
           builder: (context, state) => ComponentGalleryScreen(themeMode: themeController),
         ),
+      GoRoute(
+        path: AppRoutes.pollCreate,
+        builder: (context, state) {
+          final query = state.uri.queryParameters;
+          return CreatePollScreen(
+            targetType: _targetTypeOf(query['targetType']),
+            targetId: query['targetId'] ?? '',
+            pollId: query['pollId'],
+          );
+        },
+      ),
+      GoRoute(
+        path: AppRoutes.pollDetail,
+        builder: (context, state) => PollDetailScreen(pollId: state.pathParameters['pollId']!),
+      ),
+      GoRoute(
+        path: AppRoutes.pollVote,
+        builder: (context, state) => PaidVoteConfirmationScreen(
+          pollId: state.pathParameters['pollId']!,
+          optionIds: (state.uri.queryParameters['options'] ?? '')
+              .split(',')
+              .where((id) => id.isNotEmpty)
+              .toList(),
+        ),
+      ),
+      if (kDebugMode)
+        GoRoute(path: AppRoutes.pollsDev, builder: (context, state) => const PollsDevScreen()),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: <StatefulShellBranch>[
@@ -70,6 +102,14 @@ GoRouter createAppRouter({
       ),
     ],
   );
+}
+
+PollTargetType _targetTypeOf(String? value) {
+  try {
+    return PollTargetType.fromJson(value ?? 'group');
+  } on FormatException {
+    return PollTargetType.group;
+  }
 }
 
 /// A tab that is still a placeholder. Each one is replaced by its real

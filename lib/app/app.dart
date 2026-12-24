@@ -5,6 +5,7 @@ import 'package:collabo/app/theme/app_theme.dart';
 import 'package:collabo/app/theme/theme_controller.dart';
 import 'package:collabo/data/repositories/interfaces/auth_repository.dart';
 import 'package:collabo/data/repositories/interfaces/media_repository.dart';
+import 'package:collabo/data/repositories/interfaces/poll_repository.dart';
 import 'package:collabo/data/repositories/interfaces/user_repository.dart';
 import 'package:collabo/data/services/image_picker_service.dart';
 import 'package:collabo/data/services/notification_service.dart';
@@ -51,6 +52,7 @@ class _ColabAppState extends State<ColabApp> {
         Provider<AuthRepository>.value(value: deps.authRepository),
         Provider<UserRepository>.value(value: deps.userRepository),
         Provider<MediaRepository>.value(value: deps.mediaRepository),
+        Provider<PollRepository>.value(value: deps.pollRepository),
         Provider<ImagePickerService>.value(value: deps.imagePicker),
         Provider<NotificationService>.value(value: deps.notificationService),
       ],

@@ -53,6 +53,11 @@ class ComingSoonScreen extends StatelessWidget {
                       label: 'Open component gallery (dev)',
                       onPressed: () => context.push(AppRoutes.gallery),
                     ),
+                    const SizedBox(height: AppSpacing.sm),
+                    SecondaryButton(
+                      label: 'Open polls (dev)',
+                      onPressed: () => context.push(AppRoutes.pollsDev),
+                    ),
                   ],
                 ],
               ),

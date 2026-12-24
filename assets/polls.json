@@ -1,0 +1,189 @@
+[
+  {
+    "id": "p1",
+    "target_type": "group",
+    "target_id": "g1",
+    "creator_id": "u_seed1",
+    "question": "Where should we hold the end-of-semester party?",
+    "description": "Pick the place you would enjoy most.",
+    "main_image": null,
+    "options": [
+      {
+        "id": "p1_o1",
+        "text": "Campus hall",
+        "image": null,
+        "vote_count": 12,
+        "vote_percentage": 20.0
+      },
+      {
+        "id": "p1_o2",
+        "text": "Beach resort",
+        "image": null,
+        "vote_count": 30,
+        "vote_percentage": 50.0
+      },
+      {
+        "id": "p1_o3",
+        "text": "Game arcade",
+        "image": null,
+        "vote_count": 18,
+        "vote_percentage": 30.0
+      }
+    ],
+    "allows_multiple": false,
+    "closes_at": "2099-01-01T00:00:00.000Z",
+    "vote_type": "free",
+    "price_per_vote": null,
+    "fee_per_vote": null,
+    "total_per_vote": null,
+    "votes_per_user": 1,
+    "total_votes": 60,
+    "status": "open",
+    "my_voted_option_ids": [],
+    "my_vote_count": 0,
+    "can_edit": false,
+    "created_at": "2026-11-20T10:00:00.000Z"
+  },
+  {
+    "id": "p2",
+    "target_type": "group",
+    "target_id": "g1",
+    "creator_id": "u_seed1",
+    "question": "Who should win the campus talent competition?",
+    "description": "Each vote helps the performer you back.",
+    "main_image": null,
+    "options": [
+      {
+        "id": "p2_o1",
+        "text": "Ada on stage",
+        "image": null,
+        "vote_count": 140,
+        "vote_percentage": 46.7
+      },
+      {
+        "id": "p2_o2",
+        "text": "Chidi Beats",
+        "image": null,
+        "vote_count": 95,
+        "vote_percentage": 31.7
+      },
+      {
+        "id": "p2_o3",
+        "text": "Tola Dance",
+        "image": null,
+        "vote_count": 65,
+        "vote_percentage": 21.7
+      }
+    ],
+    "allows_multiple": true,
+    "closes_at": "2099-01-01T00:00:00.000Z",
+    "vote_type": "paid",
+    "price_per_vote": 10000,
+    "fee_per_vote": 1000,
+    "total_per_vote": 11000,
+    "votes_per_user": 5,
+    "total_votes": 300,
+    "status": "open",
+    "my_voted_option_ids": [],
+    "my_vote_count": 0,
+    "can_edit": false,
+    "created_at": "2026-11-21T10:00:00.000Z"
+  },
+  {
+    "id": "p3",
+    "target_type": "group",
+    "target_id": "g1",
+    "creator_id": "u_seed1",
+    "question": "Best jollof in town?",
+    "description": null,
+    "main_image": null,
+    "options": [
+      {
+        "id": "p3_o1",
+        "text": "Mama Put",
+        "image": null,
+        "vote_count": 40,
+        "vote_percentage": 33.3
+      },
+      {
+        "id": "p3_o2",
+        "text": "Aunty Ngozi",
+        "image": null,
+        "vote_count": 55,
+        "vote_percentage": 45.8
+      },
+      {
+        "id": "p3_o3",
+        "text": "Campus Canteen",
+        "image": null,
+        "vote_count": 25,
+        "vote_percentage": 20.8
+      }
+    ],
+    "allows_multiple": false,
+    "closes_at": "2026-11-10T00:00:00.000Z",
+    "vote_type": "free",
+    "price_per_vote": null,
+    "fee_per_vote": null,
+    "total_per_vote": null,
+    "votes_per_user": 1,
+    "total_votes": 120,
+    "status": "closed",
+    "my_voted_option_ids": [],
+    "my_vote_count": 0,
+    "can_edit": false,
+    "created_at": "2026-11-01T10:00:00.000Z"
+  },
+  {
+    "id": "p4",
+    "target_type": "space",
+    "target_id": "s1",
+    "creator_id": "u_seed1",
+    "question": "Which topics should we cover next?",
+    "description": null,
+    "main_image": null,
+    "options": [
+      {
+        "id": "p4_o1",
+        "text": "Flutter basics",
+        "image": null,
+        "vote_count": 80,
+        "vote_percentage": 35.1
+      },
+      {
+        "id": "p4_o2",
+        "text": "State management",
+        "image": null,
+        "vote_count": 64,
+        "vote_percentage": 28.1
+      },
+      {
+        "id": "p4_o3",
+        "text": "Backend with Supabase",
+        "image": null,
+        "vote_count": 51,
+        "vote_percentage": 22.4
+      },
+      {
+        "id": "p4_o4",
+        "text": "UI design",
+        "image": null,
+        "vote_count": 33,
+        "vote_percentage": 14.5
+      }
+    ],
+    "allows_multiple": true,
+    "closes_at": "2099-01-01T00:00:00.000Z",
+    "vote_type": "free",
+    "price_per_vote": null,
+    "fee_per_vote": null,
+    "total_per_vote": null,
+    "votes_per_user": 3,
+    "total_votes": 228,
+    "status": "open",
+    "my_voted_option_ids": [],
+    "my_vote_count": 0,
+    "can_edit": false,
+    "created_at": "2026-11-22T10:00:00.000Z"
+  }
+]

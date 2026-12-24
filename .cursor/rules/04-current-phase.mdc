@@ -16,17 +16,18 @@ This file overrides the build order in docs/ARCHITECTURE.md.
 - A section is done only when: all its screens are built and connected; loading, error, empty and data states work; forms are validated; it runs on the emulator; `flutter analyze` is clean; it is written into docs/API_CONTRACT.md.
 - After finishing a section, stop and wait for me to review and commit.
 
-## CURRENT SECTION: C (Router, shell, auth)
-Scope: lib/main.dart and lib/app (app, di, router with route guard, shell with five tabs, theme controller), lib/features/authentication (auth and profile setup view models; splash, welcome, sign up, login, OTP, username, profile setup, notification permission screens), mock and remote stubs for auth, user and media repositories, services (storage, image picker, notification stub).
-- The five tabs are placeholders ("coming soon"). Each is replaced by its own section. Do not build them now.
-- The Profile placeholder has a temporary Log out button. Settings (section L) replaces it.
-- Mock sign-in: any 6-digit code works except 000000. Accounts are saved on the device so stay-logged-in works.
-- The router guard (lib/app/router/auth_redirect.dart) decides every redirect. Screens only call view model methods.
-- The component gallery stays reachable from the Profile placeholder in debug builds. Remove it before release.
+## CURRENT SECTION: D (Polls)
+Scope: lib/features/polls (create/edit poll, poll detail with free voting and results, paid vote confirmation with receipt, temporary dev screen), mock poll repository and mock wallet state, remote stub, route entries for the poll screens, dev button on the Profile placeholder.
+- Poll screens take a target (group or space id) and a poll id in the URL. They are embedded by Spaces (G) and Group chat (I) later. Do not build Groups or Spaces now.
+- The app never calculates fees, totals, counts or earnings. It shows what the server (mock) returns.
+- Success of a paid vote is shown only after the receipt comes back.
+- Report poll, Transaction detail from the receipt, and Fund wallet are added when Section L and Section F exist.
+- Remove the polls dev screen and its button before release.
 
 ## Locked sections
 - A (screen inventory, models, repository interfaces)
 - B (theme, core infrastructure, shared components, component gallery)
+- C (router, shell, auth)
 
 ## Order (do not skip ahead)
 A Setup and contract (locked)

@@ -4,13 +4,17 @@ import 'package:collabo/core/network/api_client.dart';
 import 'package:collabo/core/network/token_storage.dart';
 import 'package:collabo/data/repositories/interfaces/auth_repository.dart';
 import 'package:collabo/data/repositories/interfaces/media_repository.dart';
+import 'package:collabo/data/repositories/interfaces/poll_repository.dart';
 import 'package:collabo/data/repositories/interfaces/user_repository.dart';
 import 'package:collabo/data/repositories/mock/mock_auth_repository.dart';
 import 'package:collabo/data/repositories/mock/mock_media_repository.dart';
+import 'package:collabo/data/repositories/mock/mock_poll_repository.dart';
 import 'package:collabo/data/repositories/mock/mock_user_repository.dart';
 import 'package:collabo/data/repositories/mock/mock_user_store.dart';
+import 'package:collabo/data/repositories/mock/mock_wallet_state.dart';
 import 'package:collabo/data/repositories/remote/remote_auth_repository.dart';
 import 'package:collabo/data/repositories/remote/remote_media_repository.dart';
+import 'package:collabo/data/repositories/remote/remote_poll_repository.dart';
 import 'package:collabo/data/repositories/remote/remote_user_repository.dart';
 import 'package:collabo/data/services/image_picker_service.dart';
 import 'package:collabo/data/services/notification_service.dart';
@@ -25,6 +29,7 @@ class AppDependencies {
     required this.authRepository,
     required this.userRepository,
     required this.mediaRepository,
+    required this.pollRepository,
     required this.imagePicker,
     required this.notificationService,
     required this.themeController,
@@ -40,12 +45,14 @@ class AppDependencies {
     final AuthRepository authRepository;
     final UserRepository userRepository;
     final MediaRepository mediaRepository;
+    final PollRepository pollRepository;
 
     if (Env.useMock) {
       final store = MockUserStore(SecureKeyValueStorage());
       authRepository = MockAuthRepository(tokenStorage: tokens, store: store);
       userRepository = MockUserRepository(store: store);
       mediaRepository = MockMediaRepository();
+      pollRepository = MockPollRepository(store: store, wallet: MockWalletState());
     } else {
       final client = ApiClient(
         baseUrl: Env.baseUrl,
@@ -55,6 +62,7 @@ class AppDependencies {
       authRepository = RemoteAuthRepository(client);
       userRepository = RemoteUserRepository(client);
       mediaRepository = RemoteMediaRepository(client);
+      pollRepository = RemotePollRepository(client);
     }
 
     auth = AuthViewModel(repository: authRepository, notifications: notifications);
@@ -63,6 +71,7 @@ class AppDependencies {
       authRepository: authRepository,
       userRepository: userRepository,
       mediaRepository: mediaRepository,
+      pollRepository: pollRepository,
       imagePicker: DeviceImagePickerService(),
       notificationService: notifications,
       themeController: themeController,
@@ -74,6 +83,7 @@ class AppDependencies {
   final AuthRepository authRepository;
   final UserRepository userRepository;
   final MediaRepository mediaRepository;
+  final PollRepository pollRepository;
   final ImagePickerService imagePicker;
   final NotificationService notificationService;
   final ThemeController themeController;
